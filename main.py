@@ -37,7 +37,7 @@ class StudentData(BaseModel):
 
 
 class PredictionResponse(BaseModel):
-    predicted_mental_score:float
+    predicted_mental_health_score:float
 
 
 
