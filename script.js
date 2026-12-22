@@ -294,11 +294,31 @@
     el.addEventListener("change", () => clearFieldError(el));
   });
 
-  resetBtn.addEventListener("click", () => {
-    showState("idle");
-  });
+ function resetPrediction() {
+    form.reset();
+    clearAllErrors();
 
-  errorRetryBtn.addEventListener("click", () => {
+    // Reset the stress-level selection
+    segGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.classList.remove("active");
+    });
+
+    stressHiddenInput.value = "";
+
+    // Reset the score display
+    scoreNumberEl.textContent = "0.0";
+    scoreBandEl.textContent = "—";
+    scoreContextEl.textContent = "";
+
+    // Reset gauge
+    gaugeFill.style.strokeDashoffset = String(GAUGE_ARC_LENGTH);
+
     showState("idle");
-  });
+
+    // Bring the form back into view
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+resetBtn.addEventListener("click", resetPrediction);
+errorRetryBtn.addEventListener("click", resetPrediction);
 })();
