@@ -46,7 +46,7 @@ def greet():
     return {'Welcome to fast api'}
 
 
-@app.post('/predict', reponse_model = PredictionResponse)
+@app.post('/predict', response_model = PredictionResponse)
 def predict(data: StudentData):
 
     country_group = data.country if data.country in top_countries else "Other"
